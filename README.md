@@ -114,3 +114,9 @@ python3 skills/signalbox/scripts/signalbox.py install --link --host claude
 ## License
 
 MIT
+
+## Releasing
+
+Bump `version` in `pyproject.toml` and `signalbox/__init__.py`, commit, then
+`git tag vX.Y.Z && git push --tags`. The Release workflow tests, builds and
+publishes to PyPI through trusted publishing (environment `pypi`).
