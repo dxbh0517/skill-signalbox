@@ -1,0 +1,25 @@
+{
+  "should_trigger": [
+    "orchestrate adding OAuth login to this app across models",
+    "signalbox: build the CSV export feature",
+    "use the conductor flow for this migration",
+    "conduct this refactor, cheap models for the grunt work",
+    "split this feature across Codex and Claude so I don't burn my Claude limits",
+    "how much of my Claude, Codex and Cursor usage is left?",
+    "route the implementation to whatever model still has room and review it with another family",
+    "I'm near my Claude weekly cap, plan this with something cheaper and ship the PR",
+    "act as the orchestrator: plan, implement, review and merge the rate limiter"
+  ],
+  "should_not_trigger": [
+    "review this PR",
+    "run the council on this design doc and score it out of 10",
+    "ship it: merge and deploy the open PR",
+    "triage the review comments on PR 42",
+    "fix this typo in the README",
+    "audit the app and check every feature still works",
+    "orchestrate the docker-compose services so the db starts first",
+    "what's the price per token of Sonnet vs Opus?",
+    "set up a GitHub Actions workflow that runs the tests",
+    "polish the design of the settings page"
+  ]
+}

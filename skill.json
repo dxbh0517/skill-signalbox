@@ -1,0 +1,11 @@
+{
+  "name": "signalbox",
+  "title": "Signalbox",
+  "tagline": "Orchestrate coding work across models, routing each phase to the cheapest pool with room left.",
+  "category": "orchestration",
+  "version": "0.2.0",
+  "harnesses": ["claude-code", "codex", "cursor", "t3-code"],
+  "requires": ["python3>=3.11", "git", "gh"],
+  "works_with": ["ship", "pr-triage", "council", "feature-audit"],
+  "triggers": ["orchestrate this", "signalbox", "conduct this across models", "save my usage limits", "how much usage is left"]
+}

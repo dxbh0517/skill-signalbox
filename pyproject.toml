@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-signalbox"
-version = "0.1.0"
+version = "0.2.0"
 description = "Usage-aware model routing for coding agents: reads Claude Code, Codex and Cursor limits and picks the cheapest model that still has room."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ keywords = ["claude-code", "codex", "cursor", "agent-skills", "llm-routing", "or
 classifiers = ["Environment :: Console", "Programming Language :: Python :: 3", "Topic :: Software Development"]
 
 [project.urls]
-Repository = "https://github.com/dxbh0517/signalbox"
+Repository = "https://github.com/dxbh0517/skill-signalbox"
 
 [project.scripts]
 signalbox = "signalbox.cli:main"

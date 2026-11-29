@@ -1,6 +1,6 @@
 ---
 name: signalbox
-description: Turn the current agent into a cheap orchestrator that splits coding work into plan, implement, review, CI and merge phases and sends each phase to the most cost-effective model, using live usage readings for Claude Code, Codex and Cursor to route around pools that are running out. Works in Claude Code, Codex, Cursor and T3 Code. Use when the user says "orchestrate", "signalbox", "conductor", "conduct", or asks to split work across models or save usage limits.
+description: Turn the current agent into a cheap orchestrator (formerly conductor) that splits coding work into plan, implement, review, CI and merge phases and routes each phase to the most cost-effective model, using live usage readings for Claude Code, Codex and Cursor to skip pools that are running out. Works in Claude Code, Codex, Cursor and T3 Code. Use when the user says "orchestrate", "signalbox", "conductor", "conduct", "split this across models", "route to the cheapest model", "save my usage limits", or asks how much Claude/Codex/Cursor usage is left. Not for a single code review, a multi-model scoring council, merging an already-open PR, or triaging PR comments: those belong to review or PR skills.
 ---
 
 # Signalbox
@@ -26,6 +26,19 @@ Phases: `plan-m`, `plan-l`, `implement`, `review-s`, `review-m`,
 `review-risk`, `ci-fix`. The routes and ladders are in
 `scripts/signalbox/routing.toml`; `signalbox config init` makes an editable
 copy.
+
+## Harness notes
+
+| Need | T3 Code | Claude Code | Codex / Cursor / terminal |
+| --- | --- | --- | --- |
+| Delegate a phase | `delegate_task` (`mode:"async"`) | Agent tool for your own model, else `signalbox delegate` | `signalbox delegate`; own subagent for your own model |
+| Wait on a PR | `watch_pull_request`, end turn | one background `gh pr checks <n> --watch` | same; never a sleep loop |
+| Open / merge PR | `pull_request_create` / `pull_request_merge` | `gh pr create` / `gh pr merge` | same |
+| CI logs / rerun | `ci_logs` / `ci_rerun` | `gh run view <id> --log-failed` / `gh run rerun <id> --failed` | same |
+| Ask the user | question tool | AskUserQuestion | plain question, then stop |
+
+Write brief files to the harness scratchpad, else
+`${TMPDIR:-/tmp}/signalbox/<repo>-<YYYYmmdd-HHMM>/`, never into the repo.
 
 ## 0. Setup
 
@@ -105,19 +118,27 @@ is read-only (`delegate --read-only`, or a read-only brief).
 
 ## 5. PR, CI and merge
 
-You own the PR. Open it, then stay until required checks are green on the
+You own the PR. Open it (description: the problem first, then what changed
+and how it was verified; short), then stay until required checks are green on the
 latest head and review comments are handled:
 
 - Failed check: read the log. A flake gets one rerun. A real failure goes to
   `route ci-fix` with the log excerpt.
 - Conflicts or behind: rebase, push with `--force-with-lease` on this branch
   only.
-- Merge only when the user authorized it (invoking this skill in T3 Code
-  with "full send"/"ship it" counts). With "full stop", stop at the gate.
-- In T3 Code, use `watch_pull_request` instead of polling. Elsewhere, check
-  CI with `gh pr checks` when you resume; don't sleep in a loop.
+- Review comments: fix the valid ones. To decline one, reply in one or two
+  sentences with the concrete reason (evidence, `file:line`), no apology,
+  then resolve the thread.
+- Merge only when the user authorized it. "full send" or "ship it" means
+  merge once the gate passes and run post-merge steps. "full stop" (or a
+  closing "Full stop.") means stop at the gate: PR ready, never merged.
+- Wait on CI with the tool from Harness notes; never sleep in a loop.
+- Optional hand-offs, if installed: `ship` for the merge-and-deploy run,
+  `pr-triage` for a long review-comment backlog, `council` for a
+  multi-model score of a risky plan or diff.
 
-End the PR description with the models that did the work, from the ledger.
+End the PR description with one line naming the models and harness that
+did the work, from the ledger.
 
 ## 6. Report
 

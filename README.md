@@ -53,20 +53,50 @@ vendor's usage endpoint, and never printed or written.
 
 ## Install
 
-The skill is self-contained (stdlib Python 3.11+, no dependencies):
+The skill is self-contained (stdlib Python 3.11+, no dependencies). Pick one:
 
-```sh
-git clone https://github.com/dxbh0517/signalbox
-python3 signalbox/skills/signalbox/scripts/signalbox.py install   # every agent found on this machine
-```
+1. **skills CLI:** `npx skills add dxbh0517/skill-signalbox`
+2. **dxbh hub installer:**
+   ```sh
+   git clone https://github.com/dxbh0517/dxbh-skills && ./dxbh-skills/install.sh signalbox
+   ```
+3. **Manual clone + symlink** into your agent's skills folder
+   (`~/.claude/skills`, `~/.agents/skills`, `~/.cursor/skills` or `~/.codex/skills`):
+   ```sh
+   git clone https://github.com/dxbh0517/skill-signalbox
+   ln -s "$PWD/skill-signalbox/skills/signalbox" ~/.claude/skills/signalbox
+   ```
+4. **Built-in installer** (copies into every agent found on this machine;
+   `--host claude,codex` picks hosts, `--link` symlinks for development):
+   ```sh
+   python3 skill-signalbox/skills/signalbox/scripts/signalbox.py install
+   ```
 
-That copies `skills/signalbox` into `~/.claude/skills`, `~/.codex/skills`,
-`~/.cursor/skills` and `~/.agents/skills` (the cross-agent location).
-`--host claude,codex` picks hosts; `--link` symlinks for development.
-
-For the CLI on your PATH: `pipx install git+https://github.com/dxbh0517/signalbox`.
+For the CLI on your PATH: `pipx install git+https://github.com/dxbh0517/skill-signalbox`
+(or `pipx install agent-signalbox` from PyPI).
 
 Then ask your agent to "orchestrate" something, or run `signalbox doctor`.
+
+## Triggers
+
+"orchestrate …", "signalbox", "conduct …" / "conductor" (this skill replaces
+the older conductor skill), "split this across models", "save my usage
+limits", "how much usage is left". It does not fire for a plain code review,
+a multi-model council, merging an open PR or comment triage; those hand off
+to `council`, `ship` and `pr-triage` when installed.
+
+## Requirements
+
+- Python 3.11+ (stdlib only), `git`, and `gh` for the PR phase.
+- At least one of `claude`, `codex`, `cursor-agent`, `opencode` logged in.
+- Works in Claude Code, Codex, Cursor and T3 Code.
+
+## Privacy
+
+`signalbox usage` reads the login tokens the vendor CLIs already store on
+this machine. Each token is sent only to that vendor's own usage endpoint;
+it is never printed, logged or written. Codex usage is read from its local
+session logs. Delegated runs are logged under `~/.cache/signalbox/runs/`.
 
 ## Commands
 
@@ -110,6 +140,11 @@ Details: [`references/hosts.md`](skills/signalbox/references/hosts.md).
 python3 -m unittest discover -s tests -v
 python3 skills/signalbox/scripts/signalbox.py install --link --host claude
 ```
+
+## More skills
+
+Part of the dxbh skills: browse them at https://skills.dxbh.dev or in the
+hub repo https://github.com/dxbh0517/dxbh-skills.
 
 ## License
 
