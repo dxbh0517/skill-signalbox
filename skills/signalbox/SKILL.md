@@ -1,6 +1,16 @@
 ---
 name: signalbox
-description: Turn the current agent into a cheap orchestrator (formerly conductor) that splits coding work into plan, implement, review, CI and merge phases and routes each phase to the most cost-effective model, using live usage readings for Claude Code, Codex and Cursor to skip pools that are running out. Works in Claude Code, Codex, Cursor and T3 Code. Use when the user says "orchestrate", "signalbox", "conductor", "conduct", "split this across models", "route to the cheapest model", "save my usage limits", or asks how much Claude/Codex/Cursor usage is left. Not for a single code review, a multi-model scoring council, merging an already-open PR, or triaging PR comments: those belong to review or PR skills.
+description: >-
+  Turn the current agent into a cheap orchestrator (formerly conductor) that
+  splits coding work into plan, implement, review, CI and merge phases and
+  routes each phase to the most cost-effective model, using live usage readings
+  for Claude Code, Codex and Cursor to skip pools that are running out. Works
+  in Claude Code, Codex, Cursor and T3 Code. Use when the user says
+  "orchestrate", "signalbox", "conductor", "conduct", "split this across
+  models", "route to the cheapest model", "save my usage limits", or asks how
+  much Claude/Codex/Cursor usage is left. Not for a single code review, a
+  multi-model scoring council, merging an already-open PR, or triaging PR
+  comments: those belong to review or PR skills.
 ---
 
 # Signalbox
