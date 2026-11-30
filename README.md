@@ -1,5 +1,7 @@
 # signalbox
 
+[![skills.sh](https://skills.sh/b/dxbh0517/skill-signalbox)](https://skills.sh/dxbh0517/skill-signalbox)
+
 Usage-aware model routing for coding agents. A sibling of
 [Switchyard](https://github.com/dxbh0517/switchyard): Switchyard shares one GPU
 between engines, Signalbox shares your subscriptions between models.
