@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-CATEGORIES = {"orchestration", "pr-flow", "review", "design", "qa", "ops", "content", "meta"}
+CATEGORIES = {"orchestration", "pr-flow", "review", "design", "qa", "setup", "ops", "content", "meta"}
 HARNESSES = {"claude-code", "codex", "cursor", "t3-code"}
 UNPUBLISHED = ["file-pr", "babysit-pr", "leaving-pr-comments", "full-stop", "full-send", "sol-loop", "conductor"]
 MACHINE_PATHS = re.compile(r"(/home/[a-z]|/run/media/|/Users/[A-Za-z]|~/work/)")
